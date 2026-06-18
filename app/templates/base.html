@@ -1,0 +1,23 @@
+<!doctype html>
+<title>{% block title %}{% endblock %} - Portfolio</title>
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='styles/main.css') }}"
+/>
+<nav>
+    <a href="/">{{ name }}<a class="dot">.</a>
+    <a href="/">Home</a>
+    <a href="/experience">Experience</a>
+    <a href="/education">Education</a>
+    <a href="/hobbies">Hobbies</a>
+    <a href="/travel">Travel</a>
+</nav>
+
+<section class="content">
+    {% block content %}{% endblock %}
+</section>
+
+<footer>
+<p>Lets connect!</p>
+</footer>
+

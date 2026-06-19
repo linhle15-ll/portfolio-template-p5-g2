@@ -21,12 +21,66 @@
   <div class="container">
     <p class="eyebrow">Where I've been</p>
     <div class="travel-map-frame">
-      {% include "_world_map.svg" %}
+      <img
+        class="travel-map-shape"
+        src="{{ url_for('static', filename='img/world-map-dots.png') }}"
+        alt="Dotted world map"
+      >
+      <svg class="travel-map-routes" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        {% set home_left = 48.2 %}
+        {% set home_top = 34.0 %}
+        {% for trip in trips %}
+          {% set left = (trip.lon + 180) / 360 * 100 %}
+          {% set top = (90 - trip.lat) / 180 * 100 %}
+          {% if trip.country == "Iceland" %}
+            {% set left = 43.8 %}
+            {% set top = 18.4 %}
+          {% elif trip.country == "Morocco" %}
+            {% set left = 48.4 %}
+            {% set top = 40.2 %}
+          {% elif trip.country == "Italy" %}
+            {% set left = 54.9 %}
+            {% set top = 34.2 %}
+          {% endif %}
+          {% set control_left = (home_left + left) / 2 %}
+          {% set control_top = ((home_top + top) / 2) - 12 %}
+          <path
+            class="travel-map-route"
+            pathLength="1"
+            style="animation-delay: {{ loop.index0 * 0.18 }}s;"
+            d="M {{ home_left }} {{ home_top }} Q {{ control_left }} {{ control_top }} {{ left }} {{ top }}"
+          />
+        {% endfor %}
+      </svg>
+      <span class="travel-map-home" style="left:48.2%; top:34%;" aria-label="Home base in Lisbon"></span>
       {% for trip in trips %}
         {% set left = (trip.lon + 180) / 360 * 100 %}
         {% set top = (90 - trip.lat) / 180 * 100 %}
-        <span class="travel-map-pin" style="left:{{ left }}%; top:{{ top }}%;"></span>
-        <span class="travel-map-pin-label" style="left:{{ left }}%; top:{{ top }}%;">{{ trip.country }}</span>
+        {% if trip.country == "Iceland" %}
+          {% set left = 43.8 %}
+          {% set top = 18.4 %}
+        {% elif trip.country == "Morocco" %}
+          {% set left = 48.4 %}
+          {% set top = 40.2 %}
+        {% elif trip.country == "Italy" %}
+          {% set left = 54.9 %}
+          {% set top = 34.2 %}
+        {% endif %}
+        <span
+          class="travel-map-marker travel-map-marker-{{ loop.index }}"
+          style="left:{{ left }}%; top:{{ top }}%; --pin-delay: {{ loop.index0 * 0.18 + 0.35 }}s;"
+          tabindex="0"
+        >
+          <span class="travel-map-pin"></span>
+          <span class="travel-map-pin-label travel-map-pin-label-{{ loop.index }}" style="--pin-delay: {{ loop.index0 * 0.18 + 0.5 }}s;">{{ trip.country }}</span>
+          <span class="travel-map-preview">
+            <img src="{{ url_for('static', filename='img/' + trip.image) }}" alt="">
+            <span>
+              <strong>{{ trip.country }}</strong>
+              <small>{{ trip.city }}</small>
+            </span>
+          </span>
+        </span>
       {% endfor %}
     </div>
   </div>
